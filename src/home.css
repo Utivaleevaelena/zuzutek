@@ -1,0 +1,384 @@
+/* v2 Home and Our Work (v2-02). Existing --h01-* tokens; scoped to .v2 and .work-*. */
+.v2 {
+  --v2-ink: #172a38;
+  --v2-muted: #4e606b;
+  color: var(--v2-ink);
+}
+.v2 :is(h1, h2, h3, p, figure, ul, ol) {
+  margin: 0;
+}
+.v2 :is(ul, ol) {
+  padding: 0;
+  list-style: none;
+}
+.v2 :is(h1, h2, h3) {
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.v2 h1 {
+  font-size: clamp(2.6rem, 5.6vw, 5.6rem);
+  font-weight: 700;
+}
+.v2 h2 {
+  font-size: clamp(2.05rem, 4.2vw, 3.6rem);
+  font-weight: 700;
+}
+.v2 h3 {
+  font-size: clamp(1.23rem, 1.7vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.v2 img {
+  max-width: 100%;
+}
+.v2-shell {
+  width: min(100% - 7rem, 81rem);
+  margin-inline: auto;
+}
+.v2 [id] {
+  scroll-margin-top: var(--h01-header-height);
+}
+.v2 li[id] {
+  scroll-margin-top: calc(var(--h01-header-height) + 1rem);
+}
+.v2-kicker {
+  color: var(--v2-muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+.v2-lead {
+  max-width: 38ch;
+  color: var(--v2-muted);
+  font-size: clamp(1.05rem, 1.47vw, 1.25rem);
+}
+.v2 .v2-lead {
+  margin-top: 1.35rem;
+}
+
+/* Hero */
+.v2-hero {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 5.5rem);
+  padding-block: clamp(2.6rem, 7vw, 6.6rem);
+}
+.v2-hero h1 {
+  margin-top: 1rem;
+}
+.v2-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.7rem;
+}
+.v2-btn {
+  border: 1px solid var(--v2-ink);
+}
+.v2-btn:hover {
+  background: var(--v2-ink);
+  color: #fff;
+}
+.v2-hero__art img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--h01-line);
+  border-radius: 0.45rem;
+}
+.v2-hero__art figcaption {
+  margin-top: 0.65rem;
+  color: var(--v2-muted);
+  font-size: 0.85rem;
+}
+
+/* Bands */
+.v2-band {
+  border-top: 1px solid var(--h01-line);
+  padding-block: clamp(2.85rem, 6.2vw, 6rem);
+}
+.v2-band--light {
+  background: var(--h01-paper-bright);
+}
+.v2-grid {
+  display: grid;
+  gap: 1.5rem;
+}
+.v2 .v2-grid {
+  margin-top: 1.9rem;
+}
+.v2-grid--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.v2-grid--4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.v2-grid li {
+  padding-top: 1rem;
+  border-top: 1px solid var(--h01-line);
+}
+.v2-grid li p {
+  margin-top: 0.55rem;
+  color: var(--v2-muted);
+}
+.v2-step {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  margin-bottom: 0.9rem;
+  border: 2px solid var(--h01-amber);
+  border-radius: 50%;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+.v2-prices li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.v2 .v2-prices .v2-rate {
+  color: var(--v2-ink);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+.v2-textlink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+  text-underline-offset: 0.25em;
+}
+.v2-textlink:hover {
+  text-decoration-thickness: 2px;
+}
+.v2-prices .v2-textlink {
+  margin-top: auto;
+  padding-top: 0.4rem;
+}
+.v2-fine {
+  max-width: 73ch;
+  color: var(--v2-muted);
+  font-size: 0.92rem;
+}
+.v2 .v2-fine {
+  margin-top: 1.6rem;
+}
+.v2-email {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+.v2 .v2-email {
+  margin-top: 1.35rem;
+}
+.v2-email span {
+  margin-right: 0.5rem;
+  color: var(--v2-muted);
+  font-weight: 400;
+}
+
+/* Case icon, shared by the shortcuts and the catalog */
+.work-icon {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 1;
+  border-radius: 14%;
+  background: var(--h01-paper-bright);
+  box-shadow: 0 1px 2px rgb(23 42 56 / 14%), 0 10px 24px rgb(23 42 56 / 10%);
+}
+.v2 .work-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Selected Work: shortcuts lie directly on the page, like icons on a desktop */
+.work-shortcuts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 16rem);
+  gap: 3rem;
+}
+.v2 .work-shortcuts {
+  margin-top: 2.4rem;
+}
+.work-shortcut {
+  position: relative;
+}
+.work-shortcut a {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+/* The whole cell is the tap target. */
+.work-shortcut a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.work-shortcut a:focus-visible {
+  outline: none;
+}
+.work-shortcut[data-open='true'] .work-icon,
+.work-shortcut a:focus-visible .work-icon {
+  outline: 3px solid var(--h01-amber);
+  outline-offset: 1px;
+}
+.work-shortcut a:focus-visible .work-icon {
+  box-shadow: 0 0 0 6px var(--v2-ink);
+}
+.work-shortcut__type {
+  display: block;
+  margin-top: 1.1rem;
+  padding-inline: 0.4rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.work-shortcut__note {
+  margin-top: 0.4rem;
+  padding-inline: 0.4rem;
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+.work-shortcut__note :is(strong, span) {
+  display: block;
+}
+.work-shortcut__note span {
+  color: var(--v2-muted);
+}
+
+@media (min-width: 701px) and (hover: hover) {
+  /* Room for the note under the last row */
+  .v2-work {
+    padding-bottom: 9.5rem;
+  }
+  .work-shortcut__note {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 5;
+    width: max-content;
+    max-width: 18rem;
+    margin-top: 0.8rem;
+    padding: 0.9rem 1.1rem;
+    border-radius: 0.8rem;
+    background: #fff;
+    box-shadow: 0 1px 2px rgb(23 42 56 / 16%), 0 12px 30px rgb(23 42 56 / 16%);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-0.3rem);
+    transition: opacity 140ms ease, transform 140ms ease, visibility 0s 140ms;
+  }
+  /* Arrow, tall enough to let the pointer travel from the icon to the note */
+  .work-shortcut__note::before {
+    content: '';
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    width: 100%;
+    height: 0.85rem;
+    background: #fff;
+    clip-path: polygon(7rem 100%, 7.8rem 20%, 8.6rem 100%);
+  }
+  .work-shortcut__note::after {
+    content: '';
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    width: 100%;
+    height: 0.85rem;
+  }
+  .work-shortcut[data-open='true'] .work-shortcut__note {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: opacity 140ms ease, transform 140ms ease;
+  }
+}
+
+/* Our Work */
+.v2-catalog {
+  padding-block: clamp(2.6rem, 6vw, 5.5rem) clamp(3rem, 7vw, 6.5rem);
+}
+.v2 .work-cards {
+  margin-block: clamp(2rem, 4vw, 3.4rem);
+}
+.work-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 16rem minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.4rem, 4vw, 3.5rem);
+  padding-block: 2rem;
+  border-top: 1px solid var(--h01-line);
+}
+.work-card:last-child {
+  border-bottom: 1px solid var(--h01-line);
+}
+.work-card h2 {
+  margin-top: 0.6rem;
+  font-size: clamp(1.6rem, 3vw, 2.5rem);
+}
+.work-card h2 + p {
+  margin-top: 0.7rem;
+  color: var(--v2-muted);
+  font-size: 1.05rem;
+}
+.work-card .v2-textlink {
+  margin-top: 0.6rem;
+}
+.work-card .v2-textlink::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+@media (max-width: 1000px) {
+  .v2-shell {
+    width: calc(100% - 4rem);
+  }
+  .v2-grid--4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .work-shortcuts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem;
+  }
+}
+@media (max-width: 700px) {
+  .v2-shell {
+    width: calc(100% - 2.15rem);
+  }
+  .v2 :is(.v2-hero, .v2-grid) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .v2-btn {
+    width: 100%;
+  }
+  .work-shortcuts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.6rem 1.15rem;
+  }
+  .work-shortcut__type {
+    margin-top: 0.75rem;
+    font-size: 1.05rem;
+  }
+  .work-shortcut__type,
+  .work-shortcut__note {
+    padding-inline: 0.15rem;
+  }
+  .work-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .work-card .work-icon {
+    width: 10rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .v2 .work-shortcut__note {
+    transition: none;
+  }
+}

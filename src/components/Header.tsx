@@ -4,7 +4,7 @@ import { currentRoutePath, sitePath } from '../sitePaths.ts'
 
 export function Header() {
   const { navigation, cta } = content.header
-  const pathname = currentRoutePath()
+  const pathname = currentRoutePath() || '/'
   const [menuOpen, setMenuOpen] = useState(false)
   const menuButtonRef = useRef<HTMLButtonElement>(null)
 

@@ -1,13 +1,11 @@
-// Sources: H01 build-kit + approved sitemap v02 / offer-pricing addendum (2026-10-29)
+// Header: approved SITEMAP-V2.md (DEC-077). The rest: H01 build-kit, v1 Home.
 export const content = {
   header: {
     navigation: [
-      { label: 'Services & Pricing', href: '/services-pricing' },
-      { label: 'AI Automation', href: '/ai-automation' },
-      { label: 'How It Works', href: '/how-it-works' },
-      { label: 'About', href: '/about' },
+      { label: 'Home', href: '/' },
+      { label: 'Our Work', href: '/work' },
     ],
-    cta: { label: 'Free Consultation', href: '/free-consultation' },
+    cta: { label: 'Discuss Your Project', href: '/#contact' },
   },
   hero: {
     eyebrow: 'PRACTICAL AI AUTOMATION',

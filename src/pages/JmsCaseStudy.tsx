@@ -19,7 +19,7 @@ const Capture = ({ capture, className = '' }: CaptureProps) => (
 
 /** /work/strasbourg-conference — first v2 portfolio case (DEC-078, DEC-079). */
 export function JmsCaseStudy() {
-  const { title, description, hero, challenge, program, registration, identity, mobile, delivered, closing } = jms2027
+  const { title, description, back, hero, challenge, program, registration, identity, mobile, delivered, closing } = jms2027
 
   useEffect(() => {
     const previousTitle = document.title
@@ -36,6 +36,9 @@ export function JmsCaseStudy() {
   return (
     <article className="jms" aria-labelledby="jms-title">
       <header className="jms-shell jms-hero">
+        <a className="jms-back" href={sitePath(back.href)}>
+          <span aria-hidden="true">←</span> {back.label}
+        </a>
         <div className="jms-hero__grid">
           <div>
             <p className="jms-eyebrow">{hero.eyebrow}</p>

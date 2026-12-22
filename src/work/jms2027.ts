@@ -5,6 +5,7 @@ export const jms2027 = {
   title: 'JMS Strasbourg 2027 | Event Website Case Study | Zuzutek',
   description:
     'A French-language website for Journées de la Main de Strasbourg 2027, with an interactive scientific program and a dedicated HelloAsso registration page.',
+  back: { label: 'Back to Our Work', href: '/work' },
   hero: {
     eyebrow: 'Medical Education · Event Website',
     headline: ['Journées de', 'la Main de', 'Strasbourg'],
@@ -136,6 +137,6 @@ export const jms2027 = {
   closing: {
     headline: 'Planning a professional event?',
     body: 'Discuss a website that brings together the program, event information, and registration.',
-    cta: { label: 'Discuss Your Project', href: '/free-consultation', ctaId: 'jms_case_discuss_project' },
+    cta: { label: 'Discuss Your Project', href: '/#contact', ctaId: 'jms_case_discuss_project' },
   },
 } as const

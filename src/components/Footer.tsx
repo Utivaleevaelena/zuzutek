@@ -44,9 +44,7 @@ export function Footer() {
             <ul className="ft-links">
               {footer.legal.links.map((l) => (
                 <li key={l.href}>
-                  <a href={sitePath(l.href)} onClick={'ctaId' in l ? click(l.ctaId) : undefined}>
-                    {l.label}
-                  </a>
+                  <a href={sitePath(l.href)}>{l.label}</a>
                 </li>
               ))}
             </ul>

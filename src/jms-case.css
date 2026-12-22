@@ -64,8 +64,18 @@ h2 + .jms-copy {
 }
 
 /* Hero */
+.jms-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  margin-bottom: 1.2rem;
+  font-size: 0.9rem;
+  font-weight: 650;
+  text-underline-offset: 0.25em;
+}
 .jms-hero {
-  padding-top: 3.4rem;
+  padding-top: 1.6rem;
 }
 .jms-hero__grid {
   display: grid;
@@ -435,7 +445,7 @@ h2 + .jms-copy {
     width: calc(100% - 2.4rem);
   }
   .jms-hero {
-    padding-top: 2.2rem;
+    padding-top: 1rem;
   }
   .jms :is(.jms-hero__grid, .jms-intro, .jms-journey) {
     grid-template-columns: minmax(0, 1fr);

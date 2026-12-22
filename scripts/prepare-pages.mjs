@@ -1,4 +1,7 @@
-import { copyFile, mkdir, writeFile } from 'node:fs/promises'
+import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises'
+
+// Case routes come from the same list as Selected Work and Our Work.
+const cases = JSON.parse(await readFile('src/work/cases.json', 'utf8'))
 
 const routes = [
   'services-pricing',
@@ -8,7 +11,8 @@ const routes = [
   'privacy',
   'about',
   'thank-you',
-  'work/strasbourg-conference',
+  'work',
+  ...cases.map(({ slug }) => `work/${slug}`),
   '404',
 ]
 

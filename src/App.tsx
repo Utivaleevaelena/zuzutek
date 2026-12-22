@@ -1,20 +1,14 @@
 import { Header } from './components/Header.tsx'
-import { H01ProcessTrailhead } from './components/H01ProcessTrailhead.tsx'
-import { WorkflowTransformation } from './components/WorkflowTransformation.tsx'
-import { H04GuidedWorlds } from './components/H04GuidedWorlds.tsx'
-import { H05StartingRoutes } from './components/H05StartingRoutes.tsx'
-import { H05ACapabilities } from './components/H05ACapabilities.tsx'
 import { Footer } from './components/Footer.tsx'
-import { H06ControlGates } from './components/H06ControlGates.tsx'
-import { H07ProofAtlas } from './components/H07ProofAtlas.tsx'
-import { H08BringOneProcess } from './components/H08BringOneProcess.tsx'
 import { HowItWorks } from './pages/HowItWorks.tsx'
 import { ServicesPricing } from './pages/ServicesPricing.tsx'
 import { AiAutomation } from './pages/AiAutomation.tsx'
 import { FreeConsultation } from './pages/FreeConsultation.tsx'
 import { NotFound } from './pages/NotFound.tsx'
 import { Privacy } from './pages/Privacy.tsx'
-import { JmsCaseStudy } from './pages/JmsCaseStudy.tsx'
+import { Home } from './pages/Home.tsx'
+import { OurWork } from './pages/OurWork.tsx'
+import { cases } from './work/cases.ts'
 import { currentRoutePath } from './sitePaths.ts'
 
 /** Minimal pathname switch (no router dependency). Unknown paths render the 404 page. */
@@ -24,6 +18,8 @@ const path = currentRoutePath
 const HOME_PATHS = new Set(['', '/index.html', '/about', '/thank-you'])
 
 export default function App() {
+  const workCase = cases.find((item) => item.href === path())
+
   return (
     <>
       <a className="skip-link" href="#main">
@@ -41,19 +37,12 @@ export default function App() {
           <FreeConsultation />
         ) : path() === '/privacy' ? (
           <Privacy />
-        ) : path() === '/work/strasbourg-conference' ? (
-          <JmsCaseStudy />
+        ) : path() === '/work' ? (
+          <OurWork />
+        ) : workCase ? (
+          <workCase.Page />
         ) : HOME_PATHS.has(path()) ? (
-          <>
-            <H01ProcessTrailhead />
-            <WorkflowTransformation />
-            <H04GuidedWorlds />
-            <H05StartingRoutes />
-            <H05ACapabilities />
-            <H06ControlGates />
-            <H07ProofAtlas />
-            <H08BringOneProcess />
-          </>
+          <Home />
         ) : (
           <NotFound />
         )}

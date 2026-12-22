@@ -169,7 +169,7 @@ a {
   text-decoration: underline;
   text-underline-offset: 6px;
 }
-.site-header__links li:first-child a::before {
+.site-header__links a[aria-current='page']:not(.btn)::before {
   content: '';
   display: inline-block;
   width: 7px;

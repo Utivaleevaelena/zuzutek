@@ -1,4 +1,4 @@
-/** Copy: 03-build-kits/G02-footer/content.json. Routes are approved (SITEMAP.md, Header); tagline is design-approved-draft. Copyright line and contact email come from the owner's legal documents (2026-10-30, Zuzutek LLC, sal@zuzutek.com), shown as text only. No phone, address, entity number or social links. Verbatim. */
+/** Copy: 03-build-kits/G02-footer/content.json. Routes follow the approved SITEMAP-V2.md; the tagline is the v2 Home kicker. Copyright line and contact email come from the owner's legal documents (2026-10-30, Zuzutek LLC, sal@zuzutek.com), shown as text only. No phone, address, entity number or social links. Verbatim. */
 export const footerContent = {
   "footer": {
     "logo": {
@@ -7,47 +7,28 @@ export const footerContent = {
       "width": 2172,
       "height": 724
     },
-    "tagline": "Practical AI automation for service businesses.",
+    "tagline": "Web Development & Business Automation Studio",
     "start": {
-      "label": "Start with the Free Consultation form",
-      "href": "/free-consultation",
-      "ctaId": "footer-start-form"
+      "label": "Discuss Your Project",
+      "href": "/#contact",
+      "ctaId": "footer-discuss-project"
     },
     "routes": {
-      "label": "ROUTES",
-      "ariaLabel": "Routes",
+      "label": "EXPLORE",
+      "ariaLabel": "Explore",
       "links": [
-        {
-          "label": "Services & Pricing",
-          "href": "/services-pricing"
-        },
-        {
-          "label": "AI Automation",
-          "href": "/ai-automation"
-        },
-        {
-          "label": "How It Works",
-          "href": "/how-it-works"
-        },
-        {
-          "label": "About",
-          "href": "/about"
-        }
+        { "label": "Home", "href": "/" },
+        { "label": "Our Work", "href": "/work" },
+        { "label": "Services", "href": "/#services" },
+        { "label": "How We Work", "href": "/#how-we-work" },
+        { "label": "Engagement Options", "href": "/#engagement" }
       ]
     },
     "legal": {
-      "label": "START AND LEGAL",
-      "ariaLabel": "Start and legal",
+      "label": "LEGAL",
+      "ariaLabel": "Legal",
       "links": [
-        {
-          "label": "Free Consultation",
-          "href": "/free-consultation",
-          "ctaId": "footer-free-consultation"
-        },
-        {
-          "label": "Privacy Policy",
-          "href": "/privacy"
-        }
+        { "label": "Privacy Policy", "href": "/privacy" }
       ]
     },
     "copyright": "© 2026 Zuzutek LLC",

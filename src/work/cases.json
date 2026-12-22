@@ -1,0 +1,9 @@
+[
+  {
+    "slug": "strasbourg-conference",
+    "type": "Event Website",
+    "title": "JMS Strasbourg 2027",
+    "summary": "Browse the scientific program and find event registration.",
+    "image": { "src": "/assets/work/jms-2027/jms-hands.webp", "width": 1000, "height": 1200, "zoom": 1.16, "origin": "28% 50%" }
+  }
+]
