@@ -8,6 +8,7 @@ const routes = [
   'privacy',
   'about',
   'thank-you',
+  'work/strasbourg-conference',
   '404',
 ]
 

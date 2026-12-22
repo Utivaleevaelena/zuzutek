@@ -14,6 +14,7 @@ import { AiAutomation } from './pages/AiAutomation.tsx'
 import { FreeConsultation } from './pages/FreeConsultation.tsx'
 import { NotFound } from './pages/NotFound.tsx'
 import { Privacy } from './pages/Privacy.tsx'
+import { JmsCaseStudy } from './pages/JmsCaseStudy.tsx'
 import { currentRoutePath } from './sitePaths.ts'
 
 /** Minimal pathname switch (no router dependency). Unknown paths render the 404 page. */
@@ -40,6 +41,8 @@ export default function App() {
           <FreeConsultation />
         ) : path() === '/privacy' ? (
           <Privacy />
+        ) : path() === '/work/strasbourg-conference' ? (
+          <JmsCaseStudy />
         ) : HOME_PATHS.has(path()) ? (
           <>
             <H01ProcessTrailhead />
