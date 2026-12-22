@@ -41,7 +41,7 @@
   },
   {
     "slug": "accounting-firm",
-    "draft": true,
+    "draft": false,
     "category": "Websites",
     "type": "Accounting Website",
     "title": "Gawin & Wojnowska",
