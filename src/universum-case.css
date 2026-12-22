@@ -1,0 +1,107 @@
+/* Universum case study: the .jms case layout in the client's colors. Everything is scoped to .uni. */
+.jms.uni {
+  --jms-paper: #f2f6f7;
+  --jms-ivory: #fff;
+  --jms-ink: #06222c;
+  --jms-muted: #47606a;
+  --jms-gold: #0a6a7c;
+  --jms-line: #cbd8dc;
+  --jms-dark: #04202b;
+  --jms-serif: inherit;
+}
+.uni :is(h1, h2) {
+  font-weight: 700;
+}
+.uni h1 {
+  font-size: clamp(2.8rem, 5.6vw, 5.4rem);
+  letter-spacing: -0.04em;
+}
+.uni h2 {
+  font-size: clamp(1.95rem, 3.4vw, 3.2rem);
+}
+.uni .uni-subtitle {
+  margin-top: 0.9rem;
+  color: var(--jms-gold);
+  font-size: clamp(1.25rem, 1.9vw, 1.7rem);
+  font-weight: 650;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+.uni .jms-hero__lead {
+  margin-top: 0.9rem;
+}
+.uni .jms-hero__grid {
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+}
+.uni-cover {
+  display: block;
+  width: 100%;
+  border-radius: 0.4rem;
+  box-shadow: 0 18px 40px #06222c33;
+}
+.uni .jms-program__grid {
+  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+  align-items: center;
+}
+.uni .jms-ticket__grid {
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+}
+.uni .uni-screens {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+  margin-top: 2.4rem;
+}
+.uni .uni-screens > :last-child {
+  grid-column: 1 / -1;
+  width: min(100%, 48rem);
+  margin-inline: auto;
+}
+.uni .jms-ticket .jms-eyebrow {
+  color: #4fd3e8;
+}
+.uni .uni-quote {
+  margin-top: 1.8rem;
+  padding-left: 1rem;
+  border-left: 3px solid #f7f312;
+}
+.uni-quote blockquote {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.uni-quote figcaption {
+  margin-top: 0.4rem;
+  font-size: 0.85rem;
+}
+.uni-status p {
+  max-width: 44ch;
+  font-size: 1.05rem;
+}
+.uni .jms-delivered {
+  align-items: baseline;
+}
+.uni-status {
+  padding-top: 0;
+}
+.uni .uni-pending {
+  max-width: 44ch;
+  padding: 0.9rem 1.1rem;
+  border: 2px dashed #b45309;
+  background: #fff7ed;
+  color: #7c2d12;
+}
+.uni-devices {
+  margin-top: clamp(2.4rem, 5vw, 4.5rem);
+}
+.uni .jms-device__label {
+  margin-bottom: 0.8rem;
+}
+
+@media (max-width: 899px) {
+  .uni :is(.jms-hero__grid, .jms-program__grid, .jms-ticket__grid, .uni-screens) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -3,7 +3,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises'
 const readJson = async (file) => JSON.parse(await readFile(file, 'utf8'))
 
 // The same data files feed the application, so routes, titles and descriptions have one source.
-const cases = await readJson('src/work/cases.json')
+const cases = (await readJson('src/work/cases.json')).filter(({ draft }) => !draft)
 const legacy = await readJson('src/legacy.json')
 const { home, work, consultation } = await readJson('src/pageMeta.json')
 

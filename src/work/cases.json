@@ -17,5 +17,25 @@
       "description": "A French-language website for Journées de la Main de Strasbourg 2027, with an interactive scientific program and a dedicated HelloAsso registration page.",
       "image": "/assets/work/jms-2027/jms-social.jpg"
     }
+  },
+  {
+    "slug": "universum",
+    "draft": true,
+    "category": "Websites",
+    "type": "Logistics Website",
+    "title": "Universum",
+    "summary": "Explain a complex shipping service and make the first inquiry simple.",
+    "image": {
+      "src": "/assets/work/universum/icon.webp",
+      "width": 800,
+      "height": 800,
+      "zoom": 1,
+      "origin": "50% 50%"
+    },
+    "meta": {
+      "title": "Universum | Logistics Website Case Study | Zuzutek",
+      "description": "An English and Polish landing page that explains how Universum coordinates complex international shipments and leads visitors to a short form.",
+      "image": "/assets/work/universum/universum-social.jpg"
+    }
   }
 ]

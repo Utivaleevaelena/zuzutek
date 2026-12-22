@@ -2,20 +2,9 @@ import '../jms-case.css'
 import { track } from '../analytics.ts'
 import { sitePath } from '../sitePaths.ts'
 import { usePageMeta } from '../usePageMeta.ts'
+import { Capture } from '../work/Capture.tsx'
 import { DevicePreview } from '../work/DevicePreview.tsx'
 import { jms2027 } from '../work/jms2027.ts'
-
-type CaptureProps = {
-  capture: { src: string; width: number; height: number; alt: string; caption: string }
-  className?: string
-}
-
-const Capture = ({ capture, className = '' }: CaptureProps) => (
-  <figure className={`jms-capture ${className}`.trim()}>
-    <img src={sitePath(capture.src)} width={capture.width} height={capture.height} alt={capture.alt} loading="lazy" />
-    <figcaption>{capture.caption}</figcaption>
-  </figure>
-)
 
 /** /work/strasbourg-conference — first v2 portfolio case (DEC-078, DEC-079). */
 export function JmsCaseStudy() {
