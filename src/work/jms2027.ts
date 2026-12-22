@@ -34,7 +34,7 @@ export const jms2027 = {
   program: {
     eyebrow: 'Scientific Program',
     headline: 'An agenda with details on demand.',
-    body: 'Visitors can scan session titles and times, then expand an item for more information. The Cadlab entry outlines the morning and afternoon practical sessions.',
+    body: 'Visitors can scan session titles and times, then expand an item for more information. Two Cadlab entries outline the morning and afternoon practical sessions.',
     captures: [
       {
         src: `${ASSETS}/program-cadlab-collapsed.webp`,
