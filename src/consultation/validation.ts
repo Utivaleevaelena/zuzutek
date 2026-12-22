@@ -65,7 +65,8 @@ const MESSAGES = {
   consent: 'Please agree to continue.',
 } as const
 
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+/** Same rule as api/consultation.ts. */
+const EMAIL = /^[^\s@,;<>"()[\]\\]+@[^\s@,;<>"()[\]\\]+\.[^\s@,;<>"()[\]\\]{2,}$/
 
 function validUrl(value: string) {
   for (const candidate of [value, `https://${value}`]) {

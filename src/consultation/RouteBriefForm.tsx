@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ChangeEvent, type FocusEvent, type FormEvent } from 'react'
 import { track } from '../analytics.ts'
 import { consultationContent } from './content.ts'
-import { deliveryConfigured, submitConsultation } from './delivery.ts'
+import { submitConsultation } from './delivery.ts'
 import { ArrowIcon } from './icons.tsx'
 import { sitePath } from '../sitePaths.ts'
 import {
@@ -38,6 +38,17 @@ type Field = {
 }
 
 const { c03, c04 } = consultationContent
+
+/** Same limits as api/consultation.ts. */
+const MAX_LENGTH: Record<FieldName, number> = {
+  name: 200,
+  workEmail: 254,
+  companyName: 200,
+  website: 500,
+  slowProcess: 4000,
+  toolsInvolved: 4000,
+  betterOutcome: 4000,
+}
 
 /** C03 form + C04 privacy/control. All copy, labels, hints, errors and status are live HTML. */
 export function RouteBriefForm({ onScene }: { onScene: (signal: SceneSignal) => void }) {
@@ -100,14 +111,11 @@ export function RouteBriefForm({ onScene }: { onScene: (signal: SceneSignal) => 
     }
     setErrors({})
     setGeneral(null)
-    // The pending state (and its stronger smoke / short rise) only exists when a real adapter is actually called.
-    if (deliveryConfigured) {
-      setPhase('pending')
-      onScene({ phase: 'pending' })
-    }
-    const result = await submitConsultation({ ...values, consent: values.consent })
+    const reference = String(new FormData(e.currentTarget).get('reference') ?? '')
+    setPhase('pending')
+    onScene({ phase: 'pending' })
+    const result = await submitConsultation({ ...values, reference })
     if (result.status === 'confirmed') {
-      // Dormant until a separately approved real adapter returns a positive response.
       setPhase('success')
       onScene({ phase: 'success' })
       track('consultation_submitted', { form_id: 'route-brief' })
@@ -134,6 +142,7 @@ export function RouteBriefForm({ onScene }: { onScene: (signal: SceneSignal) => 
       name: f.name,
       value: values[key],
       onChange: onText(key),
+      maxLength: MAX_LENGTH[key],
       required: f.required,
       'aria-required': f.required || undefined,
       'aria-invalid': error ? true : undefined,
@@ -184,6 +193,11 @@ export function RouteBriefForm({ onScene }: { onScene: (signal: SceneSignal) => 
           <div className={`cb-fields cb-fields--${g.id}`}>{g.fields.map(renderField)}</div>
         </fieldset>
       ))}
+
+      <div className="cb-reference" aria-hidden="true">
+        <label htmlFor="reference">Leave this field empty</label>
+        <input id="reference" name="reference" type="text" tabIndex={-1} autoComplete="off" />
+      </div>
 
       <section id={c04.id} className="cb-privacy" aria-labelledby="cb-privacy-title">
         <h3 id="cb-privacy-title" className="cb-legend">
