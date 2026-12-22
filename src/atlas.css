@@ -774,6 +774,13 @@
   transform: translateX(4px);
 }
 
+/* ---------- from 768: the icon has its own row below the line with rings and numbers ---------- */
+@media (min-width: 768px) {
+  .ar-cap__icon {
+    margin: 0.85rem calc(100% - 36px) 0.15rem 0;
+  }
+}
+
 /* ---------- desktop >= 1024 ---------- */
 @media (min-width: 1024px) {
   .ar-routes {
@@ -812,9 +819,6 @@
   .ar-cap {
     flex-wrap: wrap;
     padding-right: 1rem;
-  }
-  .ar-cap__icon {
-    margin-left: 0.2rem;
   }
   .ar-cap__name {
     flex-basis: 100%;
