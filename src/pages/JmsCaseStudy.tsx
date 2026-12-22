@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import '../jms-case.css'
 import { track } from '../analytics.ts'
 import { sitePath } from '../sitePaths.ts'
-import { LaptopPreview } from '../work/LaptopPreview.tsx'
+import { DevicePreview } from '../work/DevicePreview.tsx'
 import { jms2027 } from '../work/jms2027.ts'
 
 type CaptureProps = {
@@ -112,7 +112,7 @@ export function JmsCaseStudy() {
         <p className="jms-eyebrow">{identity.eyebrow}</p>
         <h2 id="jms-identity-title">{identity.headline}</h2>
         <p className="jms-copy">{identity.body}</p>
-        <LaptopPreview />
+        <DevicePreview />
       </section>
 
       <section className="jms-section jms-mobile" aria-labelledby="jms-mobile-title">
