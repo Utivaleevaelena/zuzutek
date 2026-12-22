@@ -3,7 +3,7 @@ import cases from './cases.json'
 const ASSETS = '/assets/work/universum'
 
 /**
- * /work/universum copy. Facts and captures: CAPTURE-REPORT.md, 2026-12-22.
+ * /work/universum copy. Screens: CAPTURE-REPORT.md. Project story: the owner's message, 2026-12-22.
  * Statements about the service are the client's and are attributed to Universum.
  */
 export const universum = {
@@ -14,7 +14,7 @@ export const universum = {
     eyebrow: 'International Logistics · Website',
     title: 'Universum',
     subtitle: 'Complex cargo, explained as one route.',
-    lead: 'A bilingual landing page that leads from a difficult shipment to a short form.',
+    lead: 'A bilingual mini-site and QR code, created in three days for an international trade show.',
     cta: 'Explore the case',
     cover: {
       src: `${ASSETS}/home-desktop.webp`,
@@ -24,19 +24,25 @@ export const universum = {
     },
     facts: [
       { term: 'Industry', value: 'International logistics' },
-      { term: 'Site languages', value: 'English and Polish' },
-      { term: 'Project', value: 'One-page website with a shipment form' },
+      { term: 'Build time', value: 'Three days' },
+      { term: 'Project', value: 'Trade show mini-site with a QR code' },
     ],
   },
   challenge: {
     eyebrow: 'The Challenge',
-    headline: 'Make a complex service easy to approach.',
-    body: 'The page is for companies with cargo that is oversized, heavy, high-value, or technically sensitive. Their shipments can involve a difficult route, several parties, permits, or customs. The page needs to explain what Universum coordinates and show that a complete transport plan is not required to get in touch.',
+    headline: 'One trade show. A complex service to explain.',
+    body: 'A logistics company was heading to an international trade show. It needed a mini-site that would help collect inquiries for complex, non-standard shipments.',
     journeyLabel: 'Visitor journey',
     journey: ['Recognize the situation', 'See how a route is built', 'Review what is coordinated', 'Open the shipment form'],
   },
-  solution: {
+  approach: {
     eyebrow: 'The Solution',
+    headline: 'We started with the market, then built the site.',
+    body: 'We analyzed the task and reviewed the websites of competing logistics companies. From their offers and our client’s own capabilities and strengths, we defined a clear offer for Universum. Then we created the site and a QR code leading to it, all in three days.',
+    steps: ['Analyze the task', 'Review competitors', 'Define the client’s offer', 'Build the site and QR code'],
+  },
+  solution: {
+    eyebrow: 'The Design',
     headline: 'One route line, from the first screen to the form.',
     body: 'A blue line with yellow points runs through the page and connects its sections. In the section shown here, it leads from the task context to an agreed next step. Universum describes this as “route logic and an agreed next step — not an instant quote.”',
     capture: {
@@ -128,13 +134,14 @@ export const universum = {
     ],
     link: { label: 'Open Universum website (new tab)', href: 'https://universum-blc.vercel.app/' },
   },
-  /** Not confirmed by the owner yet: empty fields show `pending` on the dev server. Remove `draft` in cases.json only when both are filled. */
-  role: { headline: 'Team Role', items: [] as string[] },
-  status: { headline: 'Status', body: '' },
-  pending: import.meta.env.DEV ? 'Local note: waiting for the owner’s answer. The case stays a draft until then.' : '',
+  event: {
+    eyebrow: 'At the Event and After',
+    headline: 'One place for information and inquiries.',
+    body: 'During the event and afterward, the site served as the client’s platform for collecting information and shipment inquiries.',
+  },
   closing: {
-    headline: 'Have a complex service to explain?',
-    body: 'Discuss a website that shows what you do and makes the first step clear.',
+    headline: 'Preparing for a trade show?',
+    body: 'Discuss a mini-site that explains your offer and gives visitors a clear way to get in touch.',
     cta: { label: 'Discuss Your Project', href: '/free-consultation', ctaId: 'universum_case_discuss_project' },
   },
 }

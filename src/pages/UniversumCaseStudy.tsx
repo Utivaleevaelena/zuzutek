@@ -8,7 +8,7 @@ import { universum } from '../work/universum.ts'
 
 /** /work/universum: same page pattern as the JMS case, in the client's own colors. */
 export function UniversumCaseStudy() {
-  const { meta, back, hero, challenge, solution, screens, form, mobile, role, status, pending, closing } = universum
+  const { meta, back, hero, challenge, approach, solution, screens, form, mobile, event, closing } = universum
 
   usePageMeta(meta.title, meta.description)
 
@@ -62,6 +62,26 @@ export function UniversumCaseStudy() {
             </li>
           ))}
         </ol>
+      </section>
+
+      <section className="jms-section jms-ticket" aria-labelledby="uni-approach-title">
+        <div className="jms-shell">
+          <div className="jms-intro">
+            <div>
+              <p className="jms-eyebrow">{approach.eyebrow}</p>
+              <h2 id="uni-approach-title">{approach.headline}</h2>
+            </div>
+            <p className="jms-copy">{approach.body}</p>
+          </div>
+          <ol className="uni-steps">
+            {approach.steps.map((step, i) => (
+              <li key={step}>
+                <span aria-hidden="true">0{i + 1}</span>
+                {step}
+              </li>
+            ))}
+          </ol>
+        </div>
       </section>
 
       <section className="jms-section jms-program" aria-labelledby="uni-solution-title">
@@ -135,22 +155,14 @@ export function UniversumCaseStudy() {
         </div>
       </section>
 
-      <section className="jms-section jms-shell jms-delivered" aria-labelledby="uni-role-title">
-        <h2 id="uni-role-title">{role.headline}</h2>
-        {role.items.length > 0 ? (
-          <ul>
-            {role.items.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        ) : (
-          <p className="uni-pending">{pending}</p>
-        )}
-      </section>
-
-      <section className="jms-section jms-shell jms-delivered uni-status" aria-labelledby="uni-status-title">
-        <h2 id="uni-status-title">{status.headline}</h2>
-        {status.body ? <p>{status.body}</p> : <p className="uni-pending">{pending}</p>}
+      <section className="jms-section jms-shell" aria-labelledby="uni-event-title">
+        <div className="jms-intro">
+          <div>
+            <p className="jms-eyebrow">{event.eyebrow}</p>
+            <h2 id="uni-event-title">{event.headline}</h2>
+          </div>
+          <p className="jms-copy">{event.body}</p>
+        </div>
       </section>
 
       <section className="jms-close" aria-labelledby="uni-closing-title">

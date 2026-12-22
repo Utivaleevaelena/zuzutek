@@ -76,22 +76,30 @@
   margin-top: 0.4rem;
   font-size: 0.85rem;
 }
-.uni-status p {
-  max-width: 44ch;
-  font-size: 1.05rem;
+.uni h2 {
+  max-width: 22ch;
 }
-.uni .jms-delivered {
-  align-items: baseline;
+.uni .uni-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem;
+  margin-top: 2.6rem;
+  padding: 0;
+  list-style: none;
 }
-.uni-status {
-  padding-top: 0;
+.uni-steps li {
+  padding-top: 1rem;
+  border-top: 2px solid #4fd3e8;
+  font-size: 1.1rem;
+  font-weight: 650;
+  line-height: 1.35;
 }
-.uni .uni-pending {
-  max-width: 44ch;
-  padding: 0.9rem 1.1rem;
-  border: 2px dashed #b45309;
-  background: #fff7ed;
-  color: #7c2d12;
+.uni-steps span {
+  display: block;
+  margin-bottom: 0.4rem;
+  color: #f7f312;
+  font-size: 0.85rem;
+  font-weight: 700;
 }
 .uni-devices {
   margin-top: clamp(2.4rem, 5vw, 4.5rem);
@@ -103,5 +111,16 @@
 @media (max-width: 899px) {
   .uni :is(.jms-hero__grid, .jms-program__grid, .jms-ticket__grid, .uni-screens) {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 1000px) {
+  .uni .uni-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .uni .uni-steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
   }
 }

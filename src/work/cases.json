@@ -1,6 +1,7 @@
 [
   {
     "slug": "strasbourg-conference",
+    "draft": false,
     "category": "Websites",
     "type": "Event Website",
     "title": "JMS Strasbourg 2027",
@@ -20,11 +21,11 @@
   },
   {
     "slug": "universum",
-    "draft": true,
+    "draft": false,
     "category": "Websites",
     "type": "Logistics Website",
     "title": "Universum",
-    "summary": "Explain a complex shipping service and make the first inquiry simple.",
+    "summary": "A mini-site and QR code for a logistics company, created in three days for an international trade show.",
     "image": {
       "src": "/assets/work/universum/icon.webp",
       "width": 800,
@@ -34,7 +35,7 @@
     },
     "meta": {
       "title": "Universum | Logistics Website Case Study | Zuzutek",
-      "description": "An English and Polish landing page that explains how Universum coordinates complex international shipments and leads visitors to a short form.",
+      "description": "A bilingual mini-site and QR code created in three days for a logistics company heading to an international trade show, with a short form for complex shipments.",
       "image": "/assets/work/universum/universum-social.jpg"
     }
   }
