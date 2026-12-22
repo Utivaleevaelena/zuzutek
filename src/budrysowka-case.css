@@ -1,0 +1,53 @@
+/* Budrysówka case study: builds on the .jms layout and .uni adjustments, in the client's colors. */
+.jms.uni.bud {
+  --jms-paper: #f8f6f0;
+  --jms-ivory: #fffefb;
+  --jms-ink: #24382b;
+  --jms-muted: #505d54;
+  --jms-gold: #7d5c17;
+  --jms-line: #dcd7c8;
+  --jms-dark: #2a4433;
+}
+.bud :is(h1, h2) {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 400;
+}
+.bud .jms-ticket .jms-eyebrow {
+  color: #dcb768;
+}
+.bud .bud-about {
+  align-items: start;
+}
+.bud h3 {
+  margin: 1.6rem 0 0.4rem;
+  font-size: 1.05rem;
+}
+.bud-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+  margin-top: 2.4rem;
+}
+.bud .bud-caption {
+  margin-top: 1.4rem;
+  font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+  font-weight: 650;
+  line-height: 1.4;
+}
+.bud-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 22rem);
+  align-items: center;
+  gap: clamp(1.5rem, 6vw, 6rem);
+}
+
+@media (max-width: 899px) {
+  .bud-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 680px) {
+  .bud-form {
+    grid-template-columns: minmax(0, 19rem);
+  }
+}

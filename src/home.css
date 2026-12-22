@@ -140,6 +140,7 @@
 
 /* Our Work */
 .ar-card .work-icon {
+  max-width: 400px;
   margin-bottom: 0.75rem;
 }
 .work-card__type {

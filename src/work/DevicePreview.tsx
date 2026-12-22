@@ -1,20 +1,38 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { sitePath } from '../sitePaths.ts'
-import { jms2027 } from './jms2027.ts'
-
-const { identity } = jms2027
 const STALL_AFTER = 20000
 
+type DeviceScreen = {
+  id: string
+  label: string
+  frameTitle: string
+  viewport: { width: number; height: number }
+  fallback: { src: string; width: number; height: number; alt: string }
+}
+
+export type SitePreview = {
+  siteUrl: string
+  /** False when the site refuses to be framed (X-Frame-Options): the devices then show screenshots only. */
+  embeddable: boolean
+  explore: string
+  exit: string
+  loading: string
+  unavailable: string
+  link: string
+  devices: readonly DeviceScreen[]
+}
+
 type DeviceProps = {
-  device: (typeof identity.devices)[number]
+  site: SitePreview
+  device: DeviceScreen
   /** The block is close to the viewport, so the live site may load. */
   near: boolean
-  /** The JMS site could not be reached at all. */
+  /** The site could not be reached at all. */
   unreachable: boolean
 }
 
 /** One device frame. The site renders at the device's own viewport and is scaled to fit, so its breakpoints stay real. */
-function Device({ device, near, unreachable }: DeviceProps) {
+function Device({ site, device, near, unreachable }: DeviceProps) {
   const [loaded, setLoaded] = useState(false)
   const [stalled, setStalled] = useState(false)
   const [exploring, setExploring] = useState(false)
@@ -47,14 +65,14 @@ function Device({ device, near, unreachable }: DeviceProps) {
           <button
             className="jms-device__button"
             type="button"
-            aria-label={`${active ? identity.exit : identity.explore}: ${device.label}`}
+            aria-label={`${active ? site.exit : site.explore}: ${device.label}`}
             onClick={() => setExploring(!active)}
           >
-            {active ? identity.exit : identity.explore}
+            {active ? site.exit : site.explore}
           </button>
         )}
         <p className="jms-device__status" role="status">
-          {!live && near && (unreachable || stalled ? identity.unavailable : identity.loading)}
+          {!live && near && (unreachable || stalled ? site.unavailable : site.loading)}
         </p>
       </div>
       <div className="jms-device__body">
@@ -85,7 +103,7 @@ function Device({ device, near, unreachable }: DeviceProps) {
               data-live={live}
               inert={!active}
               onLoad={() => setLoaded(true)}
-              src={identity.siteUrl}
+              src={site.siteUrl}
             />
           )}
         </div>
@@ -95,15 +113,15 @@ function Device({ device, near, unreachable }: DeviceProps) {
   )
 }
 
-/** Event Identity: the real JMS site in a monitor and a phone, with screenshots as the fallback (DEC-081). */
-export function DevicePreview() {
+/** The client's real site in a monitor and a phone, with screenshots as the fallback (DEC-081). */
+export function DevicePreview({ site, children }: { site: SitePreview; children?: ReactNode }) {
   const rootRef = useRef<HTMLElement>(null)
   const [near, setNear] = useState(false)
   const [unreachable, setUnreachable] = useState(false)
 
   useEffect(() => {
     const root = rootRef.current
-    if (!root) return
+    if (!root || !site.embeddable) return
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) return
@@ -114,31 +132,29 @@ export function DevicePreview() {
     )
     observer.observe(root)
     return () => observer.disconnect()
-  }, [])
+  }, [site.embeddable])
 
   // An iframe also fires `load` for the browser's own error page, so check separately that the site can be reached.
   useEffect(() => {
     if (!near) return
     const controller = new AbortController()
-    fetch(identity.siteUrl, { mode: 'no-cors', referrerPolicy: 'no-referrer', signal: controller.signal }).catch(() => {
+    fetch(site.siteUrl, { mode: 'no-cors', referrerPolicy: 'no-referrer', signal: controller.signal }).catch(() => {
       if (!controller.signal.aborted) setUnreachable(true)
     })
     return () => controller.abort()
-  }, [near])
+  }, [near, site.siteUrl])
 
   return (
     <figure className="jms-devices" ref={rootRef}>
       <div className="jms-devices__stage">
-        {identity.devices.map((device) => (
-          <Device key={device.id} device={device} near={near} unreachable={unreachable} />
+        {site.devices.map((device) => (
+          <Device key={device.id} site={site} device={device} near={near} unreachable={unreachable} />
         ))}
       </div>
-      <a className="jms-devices__link" href={identity.siteUrl} target="_blank" rel="noopener noreferrer">
-        {identity.link}
+      <a className="jms-devices__link" href={site.siteUrl} target="_blank" rel="noopener noreferrer">
+        {site.link}
       </a>
-      <figcaption>
-        <span lang="fr">{identity.caption}</span> · {identity.captionNote}
-      </figcaption>
+      {children && <figcaption>{children}</figcaption>}
     </figure>
   )
 }

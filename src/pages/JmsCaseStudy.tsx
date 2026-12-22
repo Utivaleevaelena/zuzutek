@@ -94,7 +94,9 @@ export function JmsCaseStudy() {
         <p className="jms-eyebrow">{identity.eyebrow}</p>
         <h2 id="jms-identity-title">{identity.headline}</h2>
         <p className="jms-copy">{identity.body}</p>
-        <DevicePreview />
+        <DevicePreview site={identity}>
+          <span lang="fr">{identity.caption}</span> · {identity.captionNote}
+        </DevicePreview>
       </section>
 
       <section className="jms-section jms-mobile" aria-labelledby="jms-mobile-title">

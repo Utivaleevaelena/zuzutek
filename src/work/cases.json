@@ -58,5 +58,25 @@
       "description": "How a photo shoot request became a marketing strategy, photography, and a new website for the accounting firm Gawin & Wojnowska, with before and after screens.",
       "image": "/assets/work/accounting-firm/accounting-social.jpg"
     }
+  },
+  {
+    "slug": "budrysowka",
+    "draft": true,
+    "category": "Websites",
+    "type": "Cabin Rental Website",
+    "title": "Budrysówka",
+    "summary": "A bilingual website with a price calculator that fills in the inquiry form.",
+    "image": {
+      "src": "/assets/work/budrysowka/icon.webp",
+      "width": 410,
+      "height": 410,
+      "zoom": 1,
+      "origin": "50% 50%"
+    },
+    "meta": {
+      "title": "Budrysówka | Cabin Rental Website Case Study | Zuzutek",
+      "description": "A bilingual one-page website for a cabin rental in Kashubia, Poland, with a gallery and a price calculator that fills in the inquiry form.",
+      "image": "/assets/work/budrysowka/budrysowka-social.jpg"
+    }
   }
 ]
