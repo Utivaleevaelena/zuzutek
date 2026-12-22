@@ -3,6 +3,7 @@ import '../closing.css'
 import { track } from '../analytics.ts'
 import { closingContent } from '../closing/content.ts'
 import { useOneShotReveal } from '../closing/hooks.ts'
+import { footerContent } from '../footer/content.ts'
 import { sitePath } from '../sitePaths.ts'
 
 /** H08 (Home): the closing step. The amber route arrives at one card that says what to bring to the Fit Call. */
@@ -22,6 +23,7 @@ export function H08BringOneProcess() {
             {h08.title}
           </h2>
           <p className="hc-lead">{h08.lead}</p>
+          <p className="hc-email">{footerContent.footer.contact}</p>
         </div>
         <div className="hc-arrive">
           <svg className="hc-arrive__line" viewBox="0 0 88 6" preserveAspectRatio="none" aria-hidden="true" focusable="false">

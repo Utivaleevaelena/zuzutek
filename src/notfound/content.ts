@@ -1,4 +1,4 @@
-/** Copy and routing rules: 03-build-kits/E01-404/content.json. Copy is design-approved-draft. A real HTTP 404 / server noindex is a hosting concern, not part of this task. Verbatim. */
+/** Copy and routing rules: 03-build-kits/E01-404/content.json. Copy is design-approved-draft. A real HTTP 404 / server noindex is a hosting concern, not part of this task. Links follow SITEMAP-V2.md. */
 export const notFoundContent = {
   "e01": {
     "title": "Page not found — ZuzuTek",
@@ -11,26 +11,17 @@ export const notFoundContent = {
       "ctaId": "not-found-back-home"
     },
     "secondaryCta": {
-      "label": "Free Consultation",
-      "href": "/free-consultation",
-      "ctaId": "not-found-free-consultation"
+      "label": "Explore Our Work",
+      "href": "/work",
+      "ctaId": "not-found-our-work"
     },
     "more": {
       "label": "OR GO TO",
       "ariaLabel": "Other pages",
       "links": [
-        {
-          "label": "Services & Pricing",
-          "href": "/services-pricing"
-        },
-        {
-          "label": "AI Automation",
-          "href": "/ai-automation"
-        },
-        {
-          "label": "How It Works",
-          "href": "/how-it-works"
-        }
+        { "label": "Services", "href": "/#services" },
+        { "label": "Engagement Options", "href": "/#engagement" },
+        { "label": "Discuss Your Project", "href": "/free-consultation" }
       ]
     },
     "diagram": {
@@ -39,18 +30,6 @@ export const notFoundContent = {
     }
   },
   "routing": {
-    "known": [
-      "/",
-      "/how-it-works",
-      "/services-pricing",
-      "/ai-automation",
-      "/free-consultation"
-    ],
-    "temporaryHome": [
-      "/about",
-      "/privacy",
-      "/thank-you"
-    ],
     "notFound": [
       "/404",
       "*"

@@ -1,10 +1,11 @@
+import cases from './cases.json'
+
 const ASSETS = '/assets/work/jms-2027'
 
 /** /work/strasbourg-conference copy (CASE-JMS-2027/CONTENT-EN.md). Captures: public JMS site, 2026-12-22. */
 export const jms2027 = {
-  title: 'JMS Strasbourg 2027 | Event Website Case Study | Zuzutek',
-  description:
-    'A French-language website for Journées de la Main de Strasbourg 2027, with an interactive scientific program and a dedicated HelloAsso registration page.',
+  /** Title and description, shared with the static page metadata. */
+  meta: cases.find(({ slug }) => slug === 'strasbourg-conference')!.meta,
   back: { label: 'Back to Our Work', href: '/work' },
   hero: {
     eyebrow: 'Medical Education · Event Website',
@@ -137,6 +138,6 @@ export const jms2027 = {
   closing: {
     headline: 'Planning a professional event?',
     body: 'Discuss a website that brings together the program, event information, and registration.',
-    cta: { label: 'Discuss Your Project', href: '/#contact', ctaId: 'jms_case_discuss_project' },
+    cta: { label: 'Discuss Your Project', href: '/free-consultation', ctaId: 'jms_case_discuss_project' },
   },
 } as const

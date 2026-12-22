@@ -1,7 +1,7 @@
-import { useEffect } from 'react'
 import '../jms-case.css'
 import { track } from '../analytics.ts'
 import { sitePath } from '../sitePaths.ts'
+import { usePageMeta } from '../usePageMeta.ts'
 import { DevicePreview } from '../work/DevicePreview.tsx'
 import { jms2027 } from '../work/jms2027.ts'
 
@@ -19,19 +19,9 @@ const Capture = ({ capture, className = '' }: CaptureProps) => (
 
 /** /work/strasbourg-conference — first v2 portfolio case (DEC-078, DEC-079). */
 export function JmsCaseStudy() {
-  const { title, description, back, hero, challenge, program, registration, identity, mobile, delivered, closing } = jms2027
+  const { meta, back, hero, challenge, program, registration, identity, mobile, delivered, closing } = jms2027
 
-  useEffect(() => {
-    const previousTitle = document.title
-    const meta = document.querySelector<HTMLMetaElement>('meta[name="description"]')
-    const previousDescription = meta?.content
-    document.title = title
-    if (meta) meta.content = description
-    return () => {
-      document.title = previousTitle
-      if (meta && previousDescription !== undefined) meta.content = previousDescription
-    }
-  }, [title, description])
+  usePageMeta(meta.title, meta.description)
 
   return (
     <article className="jms" aria-labelledby="jms-title">

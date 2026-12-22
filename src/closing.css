@@ -205,6 +205,9 @@
 .hc-h08 .hc-eyebrow {
   color: var(--hc-amber);
 }
+.hc-h08[id] {
+  scroll-margin-top: var(--h01-header-height);
+}
 .hc-h08 .hc-title {
   max-width: 12ch;
   font-size: clamp(2.3rem, 5.4vw, 4.2rem);
@@ -212,6 +215,11 @@
 .hc-h08 .hc-lead {
   max-width: 30rem;
   color: #ded8cc;
+}
+.hc-email {
+  margin: 1.25rem 0 0;
+  font-size: 1.125rem;
+  font-weight: 700;
 }
 .hc-arrive {
   position: relative;

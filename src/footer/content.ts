@@ -10,7 +10,7 @@ export const footerContent = {
     "tagline": "Web Development & Business Automation Studio",
     "start": {
       "label": "Discuss Your Project",
-      "href": "/#contact",
+      "href": "/free-consultation",
       "ctaId": "footer-discuss-project"
     },
     "routes": {

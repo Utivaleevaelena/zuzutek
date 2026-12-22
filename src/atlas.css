@@ -29,14 +29,6 @@
   padding-top: clamp(1.5rem, 3vw, 2.5rem);
 }
 
-/* active item of the shared Header (label/href unchanged) */
-.site-header__links a[aria-current='page'] {
-  text-decoration: underline;
-  text-decoration-color: var(--h01-amber);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 8px;
-}
-
 /* ---------- shared type ---------- */
 .ar-eyebrow {
   display: inline-block;
@@ -997,5 +989,67 @@
   .ar-card:hover,
   .ar-card:focus-within {
     transform: none;
+  }
+}
+
+/* ---------- v2: four engagement options, three services with text ---------- */
+@media (min-width: 1024px) {
+  .ar-routes--4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .ar-routes--4 .ar-cell {
+    grid-template-rows: auto 1fr;
+    align-content: stretch;
+  }
+  .ar-routes--4 .ar-card {
+    grid-template-rows: auto auto auto auto 1fr auto;
+  }
+  .ar-caps--services {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .ar-caps--services::before,
+  .ar-caps--services::after {
+    right: calc(100% / 3 - 10px);
+  }
+}
+.ar-routes--4 .ar-card__name {
+  font-size: clamp(1.4rem, 1.75vw, 1.6rem);
+}
+.ar-routes--4 .ar-price__amount {
+  font-size: clamp(2.4rem, 3.2vw, 3rem);
+}
+.ar-routes--4 .ar-price__amount--text {
+  font-size: clamp(1.6rem, 2vw, 1.9rem);
+  letter-spacing: -0.02em;
+}
+.ar-caps--services li[id] {
+  scroll-margin-top: calc(var(--ar-header) + 1.5rem);
+}
+.ar-caps--services .ar-cap__name {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+.ar-cap__more {
+  max-width: 24rem;
+  padding-right: 1rem;
+  color: var(--ar-muted);
+}
+.ar-cap__more p {
+  margin: 0.4rem 0 0;
+}
+.ar-cap__example {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ar-blue);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--ar-amber);
+  text-underline-offset: 5px;
+}
+@media (max-width: 767px) {
+  .ar-cap__more {
+    padding: 0 0 1rem 56px;
   }
 }

@@ -1,0 +1,17 @@
+{
+  "home": {
+    "title": "Zuzutek | Websites, Web Apps & Business Automation",
+    "description": "We design and build websites, custom web tools, and practical automation solutions tailored to how your business works.",
+    "image": "/assets/social/zuzutek-home.jpg"
+  },
+  "work": {
+    "title": "Our Work | Zuzutek",
+    "description": "A portfolio of websites, web apps, and automation projects.",
+    "image": "/assets/social/zuzutek-home.jpg"
+  },
+  "consultation": {
+    "title": "Free Automation Fit Call — ZuzuTek",
+    "description": "Tell us what is slowing your team down. We’ll use it to check fit for a free 30-minute discovery call, then follow up by email.",
+    "image": "/assets/social/zuzutek-home.jpg"
+  }
+}

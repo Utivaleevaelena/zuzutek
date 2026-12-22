@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 
-/** Client-side title and description; per-route HTML metadata is a separate stage. */
+/** Client-side title and description. scripts/prepare-pages.mjs writes the same values into the static HTML of each route. */
 export function usePageMeta(title: string, description: string) {
   useEffect(() => {
     const previousTitle = document.title

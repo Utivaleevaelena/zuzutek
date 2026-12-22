@@ -1,0 +1,17 @@
+{
+  "routes": {
+    "/services-pricing": "engagement",
+    "/ai-automation": "automation",
+    "/how-it-works": "how-we-work",
+    "/about": "how-we-work",
+    "/thank-you": "contact"
+  },
+  "homeAnchors": {
+    "guided-worlds": "how-we-work",
+    "starting-routes": "engagement",
+    "capabilities": "services",
+    "controlled-by-design": "how-we-work",
+    "proof-atlas": "selected-work",
+    "bring-one-process": "contact"
+  }
+}

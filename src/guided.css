@@ -52,6 +52,9 @@
   color: var(--h01-ink-muted);
   font-size: 1.0625rem;
 }
+.gw-title + .gw-cta {
+  margin-top: var(--h01-space-2);
+}
 .gw-cta {
   gap: 0.75rem;
   min-height: 52px;
@@ -126,6 +129,9 @@
   max-width: 46rem;
   margin-bottom: var(--h01-space-8);
 }
+.gw--h04[id] {
+  scroll-margin-top: var(--h01-header-height);
+}
 .gw-stages {
   display: grid;
   gap: 1.5rem;
@@ -136,6 +142,7 @@
 .gw-stage {
   position: relative;
   display: grid;
+  align-content: start;
 }
 
 /* route cell (decorative) */
@@ -225,6 +232,10 @@
   font-weight: 900;
   line-height: 1;
   letter-spacing: -0.02em;
+}
+.gw-card__label,
+.gw-card__body {
+  margin: 0;
 }
 .gw-card__role {
   margin-bottom: 0.5rem;

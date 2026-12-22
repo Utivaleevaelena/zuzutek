@@ -1,9 +1,21 @@
 [
   {
     "slug": "strasbourg-conference",
+    "category": "Websites",
     "type": "Event Website",
     "title": "JMS Strasbourg 2027",
     "summary": "Browse the scientific program and find event registration.",
-    "image": { "src": "/assets/work/jms-2027/jms-hands.webp", "width": 1000, "height": 1200, "zoom": 1.16, "origin": "28% 50%" }
+    "image": {
+      "src": "/assets/work/jms-2027/jms-hands.webp",
+      "width": 1000,
+      "height": 1200,
+      "zoom": 1.16,
+      "origin": "28% 50%"
+    },
+    "meta": {
+      "title": "JMS Strasbourg 2027 | Event Website Case Study | Zuzutek",
+      "description": "A French-language website for Journées de la Main de Strasbourg 2027, with an interactive scientific program and a dedicated HelloAsso registration page.",
+      "image": "/assets/work/jms-2027/jms-social.jpg"
+    }
   }
 ]

@@ -4,16 +4,19 @@ import { track } from '../analytics.ts'
 import { guidedContent } from '../guided/content.ts'
 import { useRevealOnce } from '../guided/hooks.ts'
 import { useReducedMotion } from '../workflow/hooks.ts'
-import { ArrowRight, FOOTER_ICONS, STAGE_ICONS } from '../guided/icons.tsx'
+import { ArrowRight, STAGE_ICONS } from '../guided/icons.tsx'
 import { StagePhoto } from '../guided/StagePhoto.tsx'
+import { homeContent } from '../home/content.ts'
 import { sitePath } from '../sitePaths.ts'
 
 /** Seconds-based delays from ANIMATION-SCENARIO.md: segment i starts at SEG[i]; checkpoint + card at CARD[i]. */
 const SEG_DELAY_MS = [0, 420, 840, 1260]
 const CARD_DELAY_MS = [260, 680, 1100, 1500]
 
+/** H04 with v2 content: the four working stages (Home). */
 export function H04GuidedWorlds() {
-  const { h04, stages } = guidedContent
+  const { process } = homeContent
+  const { stages } = guidedContent
   const listRef = useRef<HTMLOListElement>(null)
   const reduced = useReducedMotion()
   const revealed = useRevealOnce(listRef, 0.35)
@@ -31,7 +34,7 @@ export function H04GuidedWorlds() {
     .join(' ')
 
   return (
-    <section id="guided-worlds" className={cls} aria-labelledby="gw-h04-title">
+    <section id="how-we-work" className={cls} aria-labelledby="gw-h04-title">
       <svg className="gw-contours" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
         <g>
           <path d="M-20 120 C 180 40, 330 190, 520 110 S 860 30, 1220 130" />
@@ -45,28 +48,25 @@ export function H04GuidedWorlds() {
       </svg>
       <div className="gw-inner">
         <header className="gw-head">
-          <p className="gw-eyebrow">{h04.eyebrow}</p>
+          <p className="gw-eyebrow">{process.eyebrow}</p>
           <h2 id="gw-h04-title" className="gw-title">
-            {h04.title}
+            {process.headline}
           </h2>
-          <p className="gw-body">{h04.body}</p>
-          <a className="btn btn--primary gw-cta" href={sitePath(h04.cta.href)}>
-            {h04.cta.label}
+          <a
+            className="btn btn--primary gw-cta"
+            href={sitePath(process.cta.href)}
+            onClick={() => track('primary_cta_click', { cta_id: process.cta.ctaId, source: 'home' })}
+          >
+            {process.cta.label}
             <span className="gw-cta__arrow" aria-hidden="true">
               <ArrowRight />
             </span>
           </a>
         </header>
 
-        <p className="sr-only">
-          Four stages in order:{' '}
-          {stages.map((s, i) => `${i + 1}. ${s.businessLabel}, ${s.role.toLowerCase()}`).join('; ')}.
-        </p>
-
         <ol ref={listRef} className="gw-stages">
           {stages.map((s, i) => {
             const Icon = STAGE_ICONS[s.id]
-            const Foot = FOOTER_ICONS[s.id]
             return (
               <li
                 key={s.id}
@@ -84,7 +84,7 @@ export function H04GuidedWorlds() {
                       <Icon />
                     </span>
                     <span className="gw-route__num">{s.number}</span>
-                    <span className="gw-route__name">{s.businessLabel}</span>
+                    <span className="gw-route__name">{process.steps[i].title}</span>
                   </span>
                   <span className="gw-cp" />
                   <span className={`gw-seg${i === stages.length - 1 ? ' gw-seg--end' : ''}`} />
@@ -94,31 +94,19 @@ export function H04GuidedWorlds() {
                     </svg>
                   </span>
                 </div>
-                <a
-                  className="gw-card"
-                  href={sitePath(s.href)}
-                  onClick={() => track('guided_worlds_stage_select', { stage_id: s.id })}
-                >
+                <article className="gw-card">
                   <div className="gw-paper">
                     <div className="gw-paper__mat">
                       <StagePhoto stage={s} eager={i === 0} />
                     </div>
                   </div>
-                  <span className="gw-card__num">{s.number}</span>
-                  <span className="gw-card__label">{s.businessLabel}</span>
-                  <span className="gw-card__role">{s.role}</span>
-                  <span className="gw-card__body">{s.homeBody}</span>
-                  <span className="gw-card__foot">
-                    <span className="gw-card__footicon">
-                      <Foot />
-                    </span>
-                    <span>{s.footerLabel}</span>
-                    <span className="gw-card__rule" aria-hidden="true" />
-                    <span className="gw-card__go" aria-hidden="true">
-                      <ArrowRight />
-                    </span>
+                  <span className="gw-card__num" aria-hidden="true">
+                    {s.number}
                   </span>
-                </a>
+                  <h3 className="gw-card__label">{process.steps[i].title}</h3>
+                  <span className="gw-card__role">{s.role}</span>
+                  <p className="gw-card__body">{process.steps[i].body}</p>
+                </article>
                 {/* Tablet 2x2 only: the 02 → 03 connector (CSS shows it between 768 and 1199 px). */}
                 {i === 1 && (
                   <>

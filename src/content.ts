@@ -5,7 +5,7 @@ export const content = {
       { label: 'Home', href: '/' },
       { label: 'Our Work', href: '/work' },
     ],
-    cta: { label: 'Discuss Your Project', href: '/#contact' },
+    cta: { label: 'Discuss Your Project', href: '/free-consultation' },
   },
   hero: {
     eyebrow: 'PRACTICAL AI AUTOMATION',

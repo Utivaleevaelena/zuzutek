@@ -1,46 +1,57 @@
+import '../atlas.css'
 import '../home.css'
 import { track } from '../analytics.ts'
-import { homeContent, ourWorkContent } from '../home/content.ts'
+import { CardArrow, RouteCards } from '../atlas/RouteCards.tsx'
+import { ourWorkContent } from '../home/content.ts'
+import pageMeta from '../pageMeta.json'
 import { sitePath } from '../sitePaths.ts'
 import { usePageMeta } from '../usePageMeta.ts'
 import { CaseIcon } from '../work/CaseIcon.tsx'
 import { cases } from '../work/cases.ts'
 
-const { meta, headline, lead, cardCta } = ourWorkContent
-const { contact } = homeContent.hero
+const { headline, lead, cardCta, contact } = ourWorkContent
 
-/** /work: the catalog of finished cases, from the same list as Selected Work. */
+/** /work: the catalog of finished cases, from the same list as Selected Work, on the site's route cards. */
 export function OurWork() {
-  usePageMeta(meta.title, meta.description)
+  usePageMeta(pageMeta.work.title, pageMeta.work.description)
 
   return (
-    <div className="v2">
-      <section className="v2-shell v2-catalog" aria-labelledby="our-work-title">
-        <h1 id="our-work-title">{headline}</h1>
-        <p className="v2-lead">{lead}</p>
-        <ul className="work-cards">
-          {cases.map((item) => (
-            <li className="work-card" key={item.slug}>
-              <CaseIcon image={item.image} />
-              <div>
-                <p className="v2-kicker">{item.type}</p>
-                <h2>{item.title}</h2>
-                <p>{item.summary}</p>
-                <a className="v2-textlink" href={sitePath(item.href)} aria-label={`${cardCta}: ${item.title}`}>
-                  {cardCta}
+    <section className="ar ar--hero" aria-labelledby="our-work-title">
+      <div className="ar-inner">
+        <header className="ar-head">
+          <h1 id="our-work-title" className="ar-title ar-title--page">
+            {headline}
+          </h1>
+          <p className="ar-body">{lead}</p>
+        </header>
+        <RouteCards
+          columns={3}
+          cards={cases.map((item) => ({
+            id: item.slug,
+            label: item.type.toUpperCase(),
+            content: (
+              <>
+                <CaseIcon image={item.image} />
+                <p className="ar-price__billing work-card__type">{item.type}</p>
+                <h2 className="ar-card__name">{item.title}</h2>
+                <p className="ar-card__promise">{item.summary}</p>
+                <a className="ar-card__link" href={sitePath(item.href)} aria-label={`${cardCta}: ${item.title}`}>
+                  <span>{cardCta}</span>
+                  <CardArrow />
                 </a>
-              </div>
-            </li>
-          ))}
-        </ul>
+              </>
+            ),
+          }))}
+        />
         <a
-          className="btn btn--primary"
+          className="btn btn--primary ar-cta work-cta"
           href={sitePath(contact.href)}
           onClick={() => track('primary_cta_click', { cta_id: 'work_discuss_project', source: 'our_work' })}
         >
           {contact.label}
+          <CardArrow />
         </a>
-      </section>
-    </div>
+      </div>
+    </section>
   )
 }

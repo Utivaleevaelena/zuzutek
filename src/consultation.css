@@ -357,6 +357,10 @@
   opacity: 1;
   transform: scaleY(1);
 }
+/* The page stays open after a confirmed request: the last form hint must not cover the confirmation. */
+.cb[data-state='success'] .cb-whisper {
+  display: none;
+}
 .cb[data-state='success'] .cb-rocket {
   animation: none;
   transform: translateY(-135vh);

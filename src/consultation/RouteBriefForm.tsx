@@ -27,9 +27,6 @@ export interface SceneSignal {
   phase?: FormPhase
 }
 
-const THANK_YOU_ROUTE = '/thank-you'
-const LIFT_OFF_MS = 1100
-
 type Field = {
   id: string
   name: string
@@ -114,7 +111,6 @@ export function RouteBriefForm({ onScene }: { onScene: (signal: SceneSignal) => 
       setPhase('success')
       onScene({ phase: 'success' })
       track('consultation_submitted', { form_id: 'route-brief' })
-      window.setTimeout(() => window.location.assign(sitePath(THANK_YOU_ROUTE)), LIFT_OFF_MS)
       return
     }
     setPhase('idle')

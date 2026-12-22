@@ -1,4 +1,4 @@
-/** Copy: 03-build-kits/H06-H08-home-closing/content.json. Labels/facts are reused from approved C01/C02; headlines and supporting copy are design-approved-draft. Verbatim. */
+/** Copy: 03-build-kits/H06-H08-home-closing/content.json. Labels/facts are reused from approved C01/C02; headlines and supporting copy are design-approved-draft. Verbatim, except the h08 texts outside the card and its button: v2 Home (SITEMAP-V2.md). */
 export const closingContent = {
   "h06": {
     "id": "controlled-by-design",
@@ -41,10 +41,10 @@ export const closingContent = {
     }
   },
   "h08": {
-    "id": "bring-one-process",
-    "eyebrow": "BRING ONE PROCESS",
-    "title": "ONE PROCESS IS ENOUGH TO START.",
-    "lead": "Tell us what is slowing your team down. We’ll use it to check fit on a free 30-minute call, then follow up by email.",
+    "id": "contact",
+    "eyebrow": "CONTACT",
+    "title": "DISCUSS YOUR PROJECT.",
+    "lead": "Tell us what you want to build or which workflow you want to improve.",
     "card": {
       "eyebrow": "WHAT TO BRING",
       "title": "ONE WORKFLOW, MAPPED.",
@@ -71,9 +71,9 @@ export const closingContent = {
         "FOLLOW-UP BY EMAIL"
       ],
       "cta": {
-        "label": "Free Consultation",
+        "label": "Discuss Your Project",
         "href": "/free-consultation",
-        "ctaId": "home-closing-free-consultation",
+        "ctaId": "home-closing-discuss-project",
         "source": "home-closing"
       }
     }

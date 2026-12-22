@@ -180,6 +180,14 @@ a {
   vertical-align: 2px;
 }
 
+/* active item of the shared Header */
+.site-header__links a[aria-current='page'] {
+  text-decoration: underline;
+  text-decoration-color: var(--h01-amber);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 8px;
+}
+
 /* H01 — default (no JS / reduced motion) is the static REVEAL */
 .h01 {
   position: relative;
