@@ -1,4 +1,5 @@
 import type { ComponentType } from 'react'
+import { AccountingCaseStudy } from '../pages/AccountingCaseStudy.tsx'
 import { JmsCaseStudy } from '../pages/JmsCaseStudy.tsx'
 import { UniversumCaseStudy } from '../pages/UniversumCaseStudy.tsx'
 import records from './cases.json'
@@ -7,6 +8,7 @@ import records from './cases.json'
 const pages: Record<string, ComponentType> = {
   'strasbourg-conference': JmsCaseStudy,
   universum: UniversumCaseStudy,
+  'accounting-firm': AccountingCaseStudy,
 }
 
 /**

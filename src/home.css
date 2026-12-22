@@ -99,8 +99,8 @@
     top: 100%;
     left: 0;
     z-index: 5;
-    width: max-content;
-    max-width: 18rem;
+    /* The note stays inside its cell, so the last one never widens the page. */
+    width: 100%;
     margin-top: 0.8rem;
     padding: 0.9rem 1.1rem;
     border-radius: 0.8rem;

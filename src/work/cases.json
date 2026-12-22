@@ -38,5 +38,25 @@
       "description": "A bilingual mini-site and QR code created in three days for a logistics company heading to an international trade show, with a short form for complex shipments.",
       "image": "/assets/work/universum/universum-social.jpg"
     }
+  },
+  {
+    "slug": "accounting-firm",
+    "draft": true,
+    "category": "Websites",
+    "type": "Accounting Website",
+    "title": "Gawin & Wojnowska",
+    "summary": "Marketing strategy, photography, and a website that leads company boards to a first conversation.",
+    "image": {
+      "src": "/assets/work/accounting-firm/icon.webp",
+      "width": 800,
+      "height": 800,
+      "zoom": 1,
+      "origin": "50% 50%"
+    },
+    "meta": {
+      "title": "Website for an Accounting Firm | Gawin & Wojnowska Case Study | Zuzutek",
+      "description": "How a photo shoot request became a marketing strategy, photography, and a new website for the accounting firm Gawin & Wojnowska, with before and after screens.",
+      "image": "/assets/work/accounting-firm/accounting-social.jpg"
+    }
   }
 ]
