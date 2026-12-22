@@ -4,6 +4,7 @@ import { sitePath } from '../sitePaths.ts'
 import { usePageMeta } from '../usePageMeta.ts'
 import { Capture } from '../work/Capture.tsx'
 import { DevicePreview } from '../work/DevicePreview.tsx'
+import { HeroActions } from '../work/HeroActions.tsx'
 import { jms2027 } from '../work/jms2027.ts'
 
 /** /work/strasbourg-conference — first v2 portfolio case (DEC-078, DEC-079). */
@@ -28,9 +29,7 @@ export function JmsCaseStudy() {
               <span className="jms-hero__year">{hero.year}</span>
             </h1>
             <p className="jms-hero__lead">{hero.lead}</p>
-            <a className="jms-hero__jump" href="#overview">
-              {hero.cta} <span aria-hidden="true">↓</span>
-            </a>
+            <HeroActions slug="strasbourg-conference" cta={hero.cta} />
           </div>
           <div className="jms-cover" style={{ backgroundImage: `url("${sitePath(hero.backdrop)}")` }}>
             <img src={sitePath(hero.image.src)} width={hero.image.width} height={hero.image.height} alt={hero.image.alt} />

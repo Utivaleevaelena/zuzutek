@@ -102,12 +102,21 @@ h2 + .jms-copy {
 .jms .jms-hero__lead {
   margin-top: 1.5rem;
 }
+.jms-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem;
+  margin-top: 1.6rem;
+}
+.jms-hero__actions .btn {
+  gap: 0.4rem;
+}
 .jms-hero__jump {
   display: inline-flex;
   align-items: center;
   gap: 0.8rem;
   min-height: 2.9rem;
-  margin-top: 1.6rem;
   padding: 0.5rem 1rem;
   border: 1px solid var(--jms-ink);
   border-radius: 0.18rem;

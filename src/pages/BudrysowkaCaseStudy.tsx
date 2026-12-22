@@ -7,6 +7,7 @@ import { usePageMeta } from '../usePageMeta.ts'
 import { budrysowka } from '../work/budrysowka.ts'
 import { Capture } from '../work/Capture.tsx'
 import { DevicePreview } from '../work/DevicePreview.tsx'
+import { HeroActions } from '../work/HeroActions.tsx'
 
 /** /work/budrysowka: the shared case layout in the client's colors. */
 export function BudrysowkaCaseStudy() {
@@ -27,9 +28,7 @@ export function BudrysowkaCaseStudy() {
               {hero.title}
             </h1>
             <p className="jms-hero__lead">{hero.lead}</p>
-            <a className="jms-hero__jump" href="#overview">
-              {hero.cta} <span aria-hidden="true">↓</span>
-            </a>
+            <HeroActions slug="budrysowka" cta={hero.cta} />
           </div>
           <img
             className="uni-cover"

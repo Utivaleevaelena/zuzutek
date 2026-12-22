@@ -46,26 +46,77 @@
 .work-shortcut {
   position: relative;
 }
-.work-shortcut a {
+.work-shortcut__button {
   display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
   color: inherit;
-  text-decoration: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
 }
 /* The whole cell is the tap target. */
-.work-shortcut a::after {
+.work-shortcut__button::after {
   content: '';
   position: absolute;
   inset: 0;
 }
-.work-shortcut a:focus-visible {
+.work-shortcut__button:focus-visible {
   outline: none;
 }
+/* Website or case study: the choice covers the icon, so it never leaves the cell. */
+.work-shortcut__choice {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  display: grid;
+  align-content: center;
+  gap: 0.6rem;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 7%;
+  border-radius: 14%;
+  background: rgb(23 42 56 / 78%);
+}
+.work-shortcut__choice[hidden] {
+  display: none;
+}
+.work-shortcut__choice a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0.3rem 0.5rem;
+  border-radius: 0.5rem;
+  background: #fff;
+  color: #172a38;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+}
+.work-shortcut__choice a:first-child {
+  background: var(--h01-amber);
+}
+.work-shortcut__choice a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.work-shortcut__choice a:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
 .work-shortcut[data-open='true'] .work-icon,
-.work-shortcut a:focus-visible .work-icon {
+.work-shortcut__button:focus-visible .work-icon {
   outline: 3px solid var(--h01-amber);
   outline-offset: 1px;
 }
-.work-shortcut a:focus-visible .work-icon {
+.work-shortcut__button:focus-visible .work-icon {
   box-shadow: 0 0 0 6px #172a38;
 }
 .work-shortcut__type {

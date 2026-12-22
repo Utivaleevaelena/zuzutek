@@ -70,7 +70,7 @@ export const jms2027 = {
     eyebrow: 'Event Identity',
     headline: 'An identity rooted in Strasbourg.',
     body: 'Warm ivory, deep navy, and the two-hand motif give the event website its visual identity.',
-    siteUrl: 'https://jms-aprems.fr/',
+    siteUrl: cases.find(({ slug }) => slug === 'strasbourg-conference')!.siteUrl,
     embeddable: true,
     link: 'Open JMS website (new tab)',
     explore: 'Explore live site',

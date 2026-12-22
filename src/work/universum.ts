@@ -132,7 +132,7 @@ export const universum = {
         alt: 'First screen of the Universum website on a phone, with the headline, a full-width button, and the start of the route line',
       },
     ],
-    link: { label: 'Open Universum website (new tab)', href: 'https://universum-blc.vercel.app/' },
+    link: { label: 'Open Universum website (new tab)', href: cases.find(({ slug }) => slug === 'universum')!.siteUrl },
   },
   event: {
     eyebrow: 'At the Event and After',

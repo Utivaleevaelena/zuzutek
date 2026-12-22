@@ -4,6 +4,7 @@ import { track } from '../analytics.ts'
 import { sitePath } from '../sitePaths.ts'
 import { usePageMeta } from '../usePageMeta.ts'
 import { Capture } from '../work/Capture.tsx'
+import { HeroActions } from '../work/HeroActions.tsx'
 import { universum } from '../work/universum.ts'
 
 /** /work/universum: same page pattern as the JMS case, in the client's own colors. */
@@ -24,9 +25,7 @@ export function UniversumCaseStudy() {
             <h1 id="uni-title">{hero.title}</h1>
             <p className="uni-subtitle">{hero.subtitle}</p>
             <p className="jms-hero__lead">{hero.lead}</p>
-            <a className="jms-hero__jump" href="#overview">
-              {hero.cta} <span aria-hidden="true">↓</span>
-            </a>
+            <HeroActions slug="universum" cta={hero.cta} />
           </div>
           <img
             className="uni-cover"

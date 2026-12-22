@@ -42,7 +42,7 @@ export const budrysowka = {
     headline: 'Explore the website.',
     body: 'The home page on a computer and the pricing section on a phone.',
     site: {
-      siteUrl: 'https://budrysowka-ug2n.vercel.app/',
+      siteUrl: cases.find(({ slug }) => slug === 'budrysowka')!.siteUrl,
       // The site sends X-Frame-Options: SAMEORIGIN. Once it allows Zuzutek, set this to true for the live preview.
       embeddable: false,
       explore: 'Explore live site',

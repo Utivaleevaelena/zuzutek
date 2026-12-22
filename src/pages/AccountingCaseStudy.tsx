@@ -6,6 +6,7 @@ import { sitePath } from '../sitePaths.ts'
 import { usePageMeta } from '../usePageMeta.ts'
 import { accounting } from '../work/accounting.ts'
 import { Capture } from '../work/Capture.tsx'
+import { HeroActions } from '../work/HeroActions.tsx'
 
 /** /work/accounting-firm: the shared case layout in the client's colors, plus Before & After pairs. */
 export function AccountingCaseStudy() {
@@ -25,9 +26,7 @@ export function AccountingCaseStudy() {
             <h1 id="acc-title">{hero.title}</h1>
             <p className="uni-subtitle">{hero.subtitle}</p>
             <p className="jms-hero__lead">{hero.lead}</p>
-            <a className="jms-hero__jump" href="#overview">
-              {hero.cta} <span aria-hidden="true">↓</span>
-            </a>
+            <HeroActions slug="accounting-firm" cta={hero.cta} />
           </div>
           <img
             className="uni-cover"
