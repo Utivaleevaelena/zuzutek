@@ -495,6 +495,7 @@ a {
   }
   .h01__eyebrow {
     font-size: 0.75rem;
+    letter-spacing: 0.18em;
   }
   .h01__visual {
     aspect-ratio: 1.039;
@@ -564,8 +565,30 @@ a {
   .h01__title {
     font-size: min(5vw, 8.2svh);
   }
+  .h01__eyebrow {
+    white-space: nowrap;
+  }
   .h01__body {
+    /* ends at the soft left edge of the scene, which takes 60% of the width */
+    max-width: calc(41.5cqw - clamp(1rem, 5.5vw, 5rem));
     font-size: 1.1875rem;
+  }
+  @media (max-height: 819px) {
+    .h01__eyebrow {
+      margin-bottom: 1rem;
+    }
+    .h01__body {
+      margin-bottom: 1.25rem;
+    }
+  }
+  @media (max-height: 749px) {
+    .h01__eyebrow {
+      margin-bottom: 0.75rem;
+    }
+    .h01__body {
+      margin-bottom: 1rem;
+      line-height: 1.4;
+    }
   }
   .h01__proof {
     padding: 1.1rem 0 1.4rem;

@@ -7,10 +7,11 @@ export const content = {
     ],
     cta: { label: 'Discuss Your Project', href: '/free-consultation' },
   },
+  // v2 eyebrow and body; the no-break spaces keep each service name on one line.
   hero: {
-    eyebrow: 'PRACTICAL AI AUTOMATION',
+    eyebrow: 'WEBSITES\u00a0· BUSINESS\u00a0ANALYSIS\u00a0· AI\u00a0AUTOMATION',
     title: 'Navigate complexity. Automate with confidence.',
-    body: 'We help service businesses turn one messy workflow into practical automation — inside the tools they already use, with clear checkpoints and your team in control.',
+    body: 'We build websites, web apps and automation on a foundation of business analysis and marketing fundamentals. We find the best solution by first gaining a deep understanding of your business and the task at hand.',
     primaryCta: {
       label: 'Request a Free Consultation',
       href: '/free-consultation',
